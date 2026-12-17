@@ -1,0 +1,139 @@
+/* Scoped to the two new dashboard pages. Legacy visit/payer styles are untouched. */
+.operation-main #operation-content{gap:12px}
+.operation-main .operation-kpis{grid-auto-rows:150px}
+.page-pelayanan .operation-main .operation-kpis{grid-auto-rows:150px}
+.operation-main .operation-metric{background:#fff;border-top:4px solid var(--accent);border-radius:14px;padding:12px 17px;min-height:0;box-shadow:0 2px 6px #203a5010}
+.operation-main .operation-metric p{font-size:15px;font-weight:700}
+.operation-main .operation-metric strong{font-size:34px;line-height:1.2;margin:4px 0}
+.operation-main .operation-metric small{font-size:11px;line-height:1.35}
+.operation-main .metric-top{margin-bottom:4px}
+.operation-main .metric-symbol{width:27px;height:27px;border-radius:8px}
+.operation-main .metric-scope{font-size:10px}
+.operation-main .metric-unavailable strong{font-size:20px}
+.operation-main .operation-card{--panel-accent:#07867f;border-top:4px solid var(--panel-accent);border-radius:14px;box-shadow:0 2px 6px #203a5010;padding:15px 17px}
+.operation-main .operation-card h2{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.operation-main .operation-card-head{margin-bottom:9px;flex-shrink:0}
+.operation-main .operation-summary{min-height:32px}
+.operation-main .operation-footnote{font-size:10px;line-height:1.5;flex-shrink:0}
+.visual-placeholder{display:flex;align-items:center;justify-content:center;min-height:100px;flex:1;font-size:12px;color:#77909e;text-align:center;padding:14px;line-height:1.6}
+.visual-legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:10px;color:#617b8f;flex-shrink:0;margin-bottom:7px}
+.visual-legend span{display:flex;align-items:center;gap:6px}
+.visual-legend i,.revenue-mix-values i{width:8px;height:8px;border-radius:3px;display:inline-block;flex-shrink:0}
+.visual-legend small{margin-left:auto;font-size:10px;color:#8b9ba6}
+.revenue-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);grid-template-rows:minmax(190px,.9fr) minmax(205px,1.1fr);gap:14px}
+.revenue-layout>.revenue-trend,.revenue-layout>.revenue-mix{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.operation-main .revenue-mix{--panel-accent:#a17ce7}
+.revenue-trend-svg{width:100%;height:100%;min-height:0;flex:1;overflow:visible}
+.revenue-trend-svg text{font-size:11px;fill:#71869a;font-family:inherit}
+.revenue-mix-body{display:flex;gap:16px;align-items:center;justify-content:center;flex:1;min-height:0}
+.revenue-donut{width:148px;max-height:100%;flex:0 1 148px}
+.donut-caption{font-size:8px;fill:#7b8e9b}
+.donut-total{font-size:13px;font-weight:700;fill:#203948}
+.revenue-mix-values{min-width:0}
+.revenue-mix-values p{display:flex;align-items:flex-start;gap:7px;margin-bottom:12px;font-size:11px;color:#657e91}
+.revenue-mix-values i{margin-top:4px}
+.revenue-mix-values b{display:block;font-size:15px;color:#233d4b;white-space:nowrap;margin-top:3px}
+.revenue-mix-values>small{font-size:10px;color:#8194a2}
+.revenue-layout>.revenue-detail{grid-column:1/-1;min-height:0;overflow:hidden;padding-bottom:10px}
+.revenue-detail .operation-table{flex:1;min-height:0;max-height:none!important}
+.revenue-detail .operation-table td,.revenue-detail .operation-table th{padding:8px 10px;font-size:11px}
+.revenue-detail .operation-table th{font-size:10px}
+.revenue-layout:not(:has(.revenue-mix))>.revenue-trend,.revenue-layout:not(:has(.revenue-trend))>.revenue-mix{grid-column:1/-1}
+.revenue-layout:not(:has(.revenue-mix)):not(:has(.revenue-trend)){display:flex;flex-direction:column}
+.revenue-layout>.revenue-connect{grid-column:1/-1;min-height:0;padding:14px}
+.revenue-connect .revenue-illustration,.revenue-connect .revenue-source-list,.revenue-connect .eyebrow{display:none}
+.revenue-connect h2{font-size:18px}.revenue-connect p{font-size:12px;line-height:1.5}
+.operation-main .revenue-partial-note{font-size:10px;line-height:1.4;padding:7px 10px;flex-shrink:0}
+.page-pelayanan .operation-side{grid-template-rows:218px minmax(280px,1fr)}
+.page-pelayanan .operation-side>.operation-card.operation-spri{--panel-accent:#eea33c;padding:14px 16px}
+.page-pelayanan .operation-side>.operation-card.operation-referrals{--panel-accent:#4a76ef;padding:14px 16px}
+.page-pelayanan .operation-referrals .operation-table td,.page-pelayanan .operation-referrals .operation-table th{padding:6px 7px;line-height:1.3}
+.page-pelayanan .operation-spri .operation-mini p{font-size:12px;padding:5px 0}
+.page-pelayanan .operation-spri .definition-note{font-size:9px;line-height:1.4;padding:5px 7px;margin-top:6px}
+.spri-bar{padding:8px 0 0;flex-shrink:0}
+.spri-bar>div{height:6px;border-radius:5px;background:#eae3fb;overflow:hidden}
+.spri-bar i{display:block;height:100%;background:#eea33c;border-radius:5px}
+.spri-bar small{display:block;font-size:9px;line-height:1.4;color:#8b7b62;margin-top:4px}
+.bed-chart-columns{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:19px;flex:1;min-height:0}
+.bed-position,.bed-reservations{min-width:0;min-height:0;display:flex;flex-direction:column}
+.bed-position{padding-right:18px;border-right:1px solid #e4edf3}
+.bed-chart-columns h3{font-size:13px;font-weight:700;color:#28414f;line-height:1.5}
+.bed-panel-caption{font-size:10px;line-height:1.5;color:#8194a2;margin:4px 0 9px;flex-shrink:0}
+.bed-position-legend{gap:7px 10px;margin-bottom:9px}
+.operation-bed .bed-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px;flex-shrink:0}
+.operation-bed .bed-stat{padding:8px 9px;border-radius:8px;display:flex;align-items:baseline;gap:5px;font-size:9px}
+.operation-bed .bed-stat b{font-size:23px}
+.bed-position-list,.bed-reservation-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cad7e0 transparent;padding-right:5px}
+.bed-position-row{display:grid;grid-template-columns:minmax(70px,.85fr) minmax(65px,1fr) 42px;align-items:center;gap:9px;min-height:36px;border-bottom:1px solid #edf2f6;padding:5px 0}
+.bed-position-row>span{font-size:11px;line-height:1.5;color:#355265;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bed-status-track{display:flex;overflow:hidden;border-radius:5px;height:9px;background:#edf3f6}
+.bed-status-track i{height:100%;display:block}
+.bed-position-row>b{font-size:15px;line-height:1;color:#0b9487;text-align:right}
+.bed-position-row>b small{display:block;font-size:8px;font-weight:500;color:#8b9ba6;margin-top:3px}
+.bed-history-empty{border:1px dashed #d9e4eb;border-radius:10px;background:#f8fafc;color:#7a8e9d;padding:20px 15px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;flex:1}
+.bed-history-empty .ico{color:#9badbc}.bed-history-empty b{font-size:12px;color:#566e80}.bed-history-empty p{font-size:11px;line-height:1.7}
+.reservation-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
+.reservation-tabs{display:flex;gap:2px;padding:2px;background:#edf3f6;border-radius:7px}
+.reservation-tabs button{font-size:10px;background:transparent;padding:5px 7px;color:#718597;border-radius:5px}
+.reservation-tabs button.active{color:#087f79;background:white;box-shadow:0 1px 4px #213a501a;font-weight:700}
+.reservation-overview{display:flex;align-items:center;gap:9px;padding:4px 0 10px;flex-shrink:0}
+.reservation-overview strong{font-size:29px;line-height:1.1;color:#087f79;font-weight:700}
+.reservation-overview span{font-size:10px;line-height:1.5;color:#7a8f9e}
+.reservation-rank{display:grid;grid-template-columns:minmax(80px,1.1fr) minmax(45px,.8fr) 30px;align-items:center;gap:8px;min-height:36px;padding:6px 0;border-bottom:1px solid #edf2f6}
+.reservation-rank-label{font-size:11px;line-height:1.5;color:#355265;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reservation-rank>div{height:8px;border-radius:5px;overflow:hidden;background:#eef3f6}
+.reservation-rank i{height:100%;display:block;border-radius:5px}
+.reservation-rank b{font-size:12px;text-align:right;color:#294453}
+.reservation-unmapped{font-size:10px;line-height:1.5;color:#9a7a3b;margin-top:7px}
+.bed-panel-notes{flex-shrink:0;border-top:1px solid #e7eef3;padding-top:8px;margin-top:9px}
+.bed-panel-notes>p{font-size:9px;line-height:1.5;color:#8394a2}
+.bed-panel-notes .bed-detail{border:0;margin-top:6px;padding-top:0}
+.bed-panel-notes .bed-detail summary{font-size:10px}
+.bed-panel-notes:has(details[open]){flex:0 1 42%;min-height:90px;overflow:auto;scrollbar-width:thin}
+.bed-panel-notes .operation-table{max-height:240px}
+@media(max-width:1500px){.operation-main .operation-metric p{font-size:14px}.operation-main .operation-metric small{font-size:10px}.operation-main .operation-metric strong{font-size:32px;line-height:1.15}.operation-main .metric-symbol{width:24px;height:24px}.operation-main .metric-top{margin-bottom:3px}.revenue-mix-body{gap:6px}.revenue-donut{width:118px;flex-basis:118px}.revenue-mix-values b{font-size:13px}.reservation-title{flex-wrap:wrap}.reservation-tabs button{padding:4px 6px}.bed-chart-columns{gap:12px}.bed-position{padding-right:12px}.bed-position-row{gap:6px;grid-template-columns:minmax(64px,1fr) minmax(50px,.9fr) 33px}.operation-bed .bed-stat{padding:7px 5px;gap:3px}.operation-bed .bed-stat b{font-size:21px}}
+@media(max-width:1150px),(max-height:940px){
+ .revenue-layout{flex:initial;grid-template-rows:250px minmax(280px,auto)}
+ .revenue-detail .operation-table{max-height:420px!important;flex:none}
+ .operation-main .operation-metric{min-height:0}
+ .bed-chart-columns{min-height:370px}
+ .bed-position-list,.bed-reservation-list{max-height:370px;min-height:170px;flex:auto}
+ .page-pelayanan .operation-side>.operation-spri{min-height:218px}
+}
+@media(max-width:740px){
+ .operation-main .operation-kpis,.page-pelayanan .operation-main .operation-kpis{grid-auto-rows:145px}
+ .operation-main .operation-metric{padding:11px 12px}.operation-main .operation-metric p{font-size:13px}.operation-main .operation-metric strong{font-size:30px}.operation-main .operation-metric small{font-size:10px}
+ .operation-main .revenue-kpis{grid-auto-rows:125px}
+ .revenue-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:230px 210px minmax(280px,auto)}
+ .revenue-layout>.revenue-trend,.revenue-layout>.revenue-mix,.revenue-layout>.revenue-detail{grid-column:1}
+ .revenue-donut{width:140px;flex-basis:140px}.revenue-mix-values b{font-size:15px}
+ .bed-chart-columns{display:flex;flex-direction:column;gap:18px;min-height:0}
+ .bed-position{border-right:0;padding-right:0;border-bottom:1px solid #e4edf3;padding-bottom:13px}
+ .bed-position-list,.bed-reservation-list{max-height:300px;min-height:140px;flex:auto}
+ .reservation-title{flex-wrap:nowrap}.operation-main .operation-card{padding:14px}
+ .operation-main .operation-card h2{font-size:16px}.visual-legend{font-size:9px;gap:7px}.visual-legend small{display:none}
+}
+
+/* v12.2 - room for the free-bed count; one taller scrolling detail table. */
+.bed-position-list{padding-right:16px;scrollbar-gutter:stable}
+.bed-position-row{grid-template-columns:minmax(70px,.85fr) minmax(60px,1fr) 48px;column-gap:8px}
+.bed-position-row>b{padding-right:6px}
+.bed-panel-notes{padding-top:6px;margin-top:6px}
+.bed-panel-notes .bed-detail{margin-top:3px}
+.bed-panel-notes:has(details[open]){display:flex;flex-direction:column;flex:0 0 54%;min-height:245px;max-height:340px;overflow:hidden}
+.bed-panel-notes:has(details[open])>p{flex-shrink:0}
+.bed-panel-notes .bed-detail[open]{display:flex;flex-direction:column;flex:1;min-height:0;max-height:none;overflow:hidden}
+.bed-panel-notes .bed-detail summary{flex-shrink:0;padding:4px 0;margin-bottom:3px}
+.bed-panel-notes .bed-detail[open]>.operation-table{flex:none;height:clamp(180px,22vh,240px);min-height:0;max-height:clamp(180px,22vh,240px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:6px}
+.bed-detail .operation-table table{table-layout:fixed;min-width:620px}
+.bed-detail .operation-table td,.bed-detail .operation-table th{padding:6px 8px;font-size:11px;line-height:1.4}
+.bed-detail .operation-table th{font-size:10px}
+.bed-detail .operation-table th:first-child{width:24%}
+.bed-detail .operation-table th:nth-child(2){width:18%}
+@media(max-width:1500px){.bed-position-row{grid-template-columns:minmax(64px,1fr) minmax(50px,.9fr) 42px;column-gap:7px}}
+@media(max-width:1150px),(max-height:940px){.bed-panel-notes:has(details[open]){flex:none;height:300px;min-height:245px;max-height:340px}}
+
+/* v12.3 - centered bed counters and numeric class columns. */
+.bed-position-row>b{padding-right:0;text-align:center}
+.bed-detail .operation-table th:nth-child(n+3),.bed-detail .operation-table td:nth-child(n+3){text-align:center}
+
