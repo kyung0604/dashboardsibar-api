@@ -2,7 +2,7 @@
 const app = document.getElementById('app');
 const dialog = document.getElementById('settings-dialog');
 const notice = document.getElementById('notice');
-const routes = {pelayanan:'Pelayanan & Bed',pendapatan:'Pendapatan',kunjungan:'Jumlah Kunjungan',penjaminan:'Pasien per Penjaminan',login:'',master:'Pengaturan Dashboard',laporan:'Dashboard RSUD Sidoarjo Barat'};
+const routes = {pelayanan:'Pelayanan & Bed',pendapatan:'Pendapatan',satusehat:'Satu Sehat',kunjungan:'Jumlah Kunjungan',penjaminan:'Pasien per Penjaminan',login:'',master:'Pengaturan Dashboard',laporan:'Dashboard RSUD Sidoarjo Barat'};
 const visitTiles = [
   ['igd','IGD'],['mne','MNE'],['poli','Poli Rawat Jalan'],['hd','Hemodialisa'],
   ['peri','Peristi Ibu Bayi'],['intensive','Intensive'],['ward','Kamar Rawat Inap'],['op','Ruang Operasi']
@@ -52,11 +52,12 @@ const action = (label,key,icon,cls='btn',extra='') =>
   '<button type="button" class="'+cls+'" data-action="'+key+'" '+extra+'>'+(icon?ico(icon,true):'')+label+'</button>';
 const navLink = (label,page,icon,active=false,cls='') =>
   '<a href="#/'+page+'" class="'+cls+(active?' selected':'')+'"'+(active?' aria-current="page"':'')+'>'+ico(icon,true)+label+'</a>';
-const views = page => '<nav class="viewtabs" aria-label="Tampilan dashboard">'+navLink('Kunjungan','kunjungan','chart',page==='kunjungan')+navLink('Penjaminan','penjaminan','pie',page==='penjaminan')+navLink('Pelayanan & Bed','pelayanan','bed',page==='pelayanan')+navLink('Pendapatan','pendapatan','report',page==='pendapatan')+'</nav>';
+const views = page => '<nav class="viewtabs" aria-label="Tampilan dashboard">'+navLink('Kunjungan','kunjungan','chart',page==='kunjungan')+navLink('Penjaminan','penjaminan','pie',page==='penjaminan')+navLink('Pelayanan & Bed','pelayanan','bed',page==='pelayanan')+navLink('Pendapatan','pendapatan','report',page==='pendapatan')+navLink('Satu Sehat','satusehat','shield',page==='satusehat')+'</nav>';
 const profile = role => role==='direktur'?'Direktur':'Admin';
 const refreshedTime = () => fmtDate(state.update,{hour:'2-digit',minute:'2-digit'});
 function topBar(page){
   if(operationalPages.includes(page))return operationalHeader(page);
+  if(page==='satusehat'&&typeof satusehatHeader==='function')return satusehatHeader(page);
   const watch = monitorPages.includes(page);
   const openButton = watch || internalPages.includes(page);
   const menu = state.menu && openButton?'<div class="menu export-menu" aria-label="Menu dashboard">'+
@@ -70,7 +71,7 @@ function topBar(page){
 }
 function mainNav(page){
   const items = [['Dashboard','kunjungan','dashboard'],['Master','master','settings'],['Laporan','laporan','report']];
-  return '<aside class="side"><nav aria-label="Menu internal">'+items.map(([label,key,icon])=>navLink(label,key,icon,(key===page||(key==='kunjungan'&&(page==='penjaminan'||operationalPages.includes(page)))))).join('')+'</nav>'+
+  return '<aside class="side"><nav aria-label="Menu internal">'+items.map(([label,key,icon])=>navLink(label,key,icon,(key===page||(key==='kunjungan'&&(page==='penjaminan'||operationalPages.includes(page)||page==='satusehat'))))).join('')+'</nav>'+
     action('Keluar','logout','login','logout')+'</aside>';
 }
 const bodyInternal = (page,content) => '<div class="in-shell">'+mainNav(page)+'<main class="main-in">'+content+'</main></div>';
@@ -214,10 +215,11 @@ function refreshDisplay(){
   if(monitorPages.includes(route())) void refreshSources(state.panels[route()].filter(p=>p.active),true);
   if(route()==='laporan'){if(operationalPages.includes(operationReportScope))void refreshOperationReport(true);else void refreshReport(true);}
   if(operationalPages.includes(route()))void refreshOperational(true);
+  if(route()==='satusehat'&&typeof refreshSatuSehat==='function')void refreshSatuSehat(true);
 }
 function startInterval(){
   clearInterval(state.timer);
-  if(monitorPages.includes(route())||operationalPages.includes(route())||route()==='laporan') state.timer=setInterval(()=>{if(!document.hidden)refreshDisplay();},state.interval*1000);
+  if(monitorPages.includes(route())||operationalPages.includes(route())||route()==='satusehat'||route()==='laporan') state.timer=setInterval(()=>{if(!document.hidden)refreshDisplay();},state.interval*1000);
 }
 function render(){
   let page=route();
@@ -227,13 +229,14 @@ function render(){
     history.replaceState(null,'','#/login');
   }
   app.className='app page-'+page;
-  const content=page==='login'?loginView():page==='master'?masterView():page==='laporan'?reportsView():operationalPages.includes(page)?operationalView(page):live(page);
+  const content=page==='login'?loginView():page==='master'?masterView():page==='laporan'?reportsView():operationalPages.includes(page)?operationalView(page):page==='satusehat'&&typeof satusehatView==='function'?satusehatView():live(page);
   app.innerHTML=topBar(page)+content;
   startInterval();
   if(monitorPages.includes(page)) void refreshSources(state.panels[page].filter(p=>p.active));
   if(page==='master'&&!operationalPages.includes(state.masterTab)) void refreshSources(state.draft[state.masterTab]);
   if(page==='laporan'){if(operationalPages.includes(operationReportScope))void refreshOperationReport();else void refreshReport();}
   if(operationalPages.includes(page))void refreshOperational();
+  if(page==='satusehat'&&typeof refreshSatuSehat==='function')void refreshSatuSehat();
 }
 
 function showDialog(title,body){
@@ -528,7 +531,7 @@ window.addEventListener('storage',event=>{
     render();
   }
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(monitorPages.includes(route())||operationalPages.includes(route())||route()==='laporan'))refreshDisplay();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(monitorPages.includes(route())||operationalPages.includes(route())||route()==='satusehat'||route()==='laporan'))refreshDisplay();});
 render();
 
 

@@ -30,3 +30,4 @@ require __DIR__ . '/dashboard-layanan.php';
 require __DIR__.'/dashboard-penjaminan.php';
 require __DIR__.'/dashboard-laporan.php';
 require __DIR__.'/dashboard-operasional.php';
+require __DIR__.'/dashboard-satusehat.php';

@@ -14,7 +14,9 @@ class DashboardTest extends TestCase
         $response->assertSee('Dashboard RSUD Sidoarjo Barat');
         $response->assertSee('name="dashboard-asset-base"', false);
         $response->assertSee('name="dashboard-api-base"', false);
-        $response->assertSee('assets/app.js?v=12.3', false);
+        $response->assertSee('assets/app.js?v=12.4', false);
+        $response->assertSee('assets/satusehat.js?v=1.0', false);
+        $response->assertSee('assets/satusehat.css?v=1.0', false);
         $response->assertSee('assets/widgets.js?v=10', false);
     }
 
@@ -33,6 +35,10 @@ class DashboardTest extends TestCase
             'api/laporan',
             'api/pelayanan-bed',
             'api/pendapatan',
+            'api/satusehat/summary',
+            'api/satusehat/bundles',
+            'api/satusehat/bundles/{nopen}',
+            'api/satusehat/failures',
         ];
 
         $registered = collect(\Illuminate\Support\Facades\Route::getRoutes())

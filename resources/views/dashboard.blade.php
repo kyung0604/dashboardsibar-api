@@ -24,9 +24,11 @@
   <script defer src="{{ $assetBase }}operational.js?v=12.3"></script>
   <script defer src="{{ $assetBase }}operational-visuals.js?v=12.3"></script>
   <script defer src="{{ $assetBase }}operational-admin.js?v=12.3"></script>
-  <script defer src="{{ $assetBase }}app.js?v=12.3"></script>
+  <script defer src="{{ $assetBase }}satusehat.js?v=1.0"></script>
+  <script defer src="{{ $assetBase }}app.js?v=12.4"></script>
   <link rel="stylesheet" href="{{ $assetBase }}operational.css?v=12.3">
   <link rel="stylesheet" href="{{ $assetBase }}operational-v12.css?v=12.3">
+  <link rel="stylesheet" href="{{ $assetBase }}satusehat.css?v=1.0">
 </head>
 <body>
   <div id="app"></div>
